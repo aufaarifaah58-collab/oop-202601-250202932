@@ -21,5 +21,9 @@ public class Ruang extends Aset {
     public JenisAset getJenis() {
         return JenisAset.RUANG;
     }
-    // TODO minggu 3: override getJenis(). Minggu 4: override hitungDenda(int).
+
+    @Override
+    public long hitungDenda(int hariTerlambat) {
+        return hitungDendaDenganPengali(hariTerlambat, 1);
+    }
 }
