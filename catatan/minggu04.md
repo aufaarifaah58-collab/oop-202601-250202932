@@ -1,4 +1,4 @@
-# Catatan Minggu 04: Overloading method cari() di KatalogAset
+# Catatan Minggu 04: Polymorphism
 
 ## Yang saya kerjakan
 Minggu ini saya mengerjakan dua method cari() di KatalogAset. Yang pertama mencari aset berdasarkan kata di namanya, yang kedua sama tapi ditambah filter jenis aset. Keduanya memakai nama method yang sama dengan parameter berbeda, jadi ini latihan overloading. Pencariannya tidak membedakan huruf besar atau kecil.

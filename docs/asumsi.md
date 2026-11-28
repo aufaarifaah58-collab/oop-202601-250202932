@@ -27,4 +27,11 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
+## A-10: rumus denda progresif
+- Pertanyaan: Bagaimana denda bertambah untuk aset yang terlambat dikembalikan?
+- Keputusan: Denda progresif = denda flat ditambah denda flat dikali hari terlambat dibagi 30. Untuk hari 0 hasilnya 0.
+- Alasan: Rumus ini sederhana, selalu mencapai atau melebihi denda flat, tidak turun saat hari bertambah, dan pada hari ke-30 bernilai dua kali denda flat.
+- Dampak ke kode: `DendaProgresif.hitung(Aset, int)` pada `DendaProgresif.java`.
+- Tes yang membuktikan: `dendaProgresifMemenuhiSyaratMinimal` pada `Minggu05AbstraksiTest.java`.
+
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
