@@ -1,0 +1,31 @@
+@startuml
+title Sequence Diagram - Pengajuan peminjaman
+autonumber
+
+actor Pemohon
+participant "p: Peminjaman" as Peminjaman
+participant "jadwal: JadwalPeminjaman" as Jadwal
+participant "PeminjamanBentrokException" as BentrokException
+
+Pemohon -> Peminjaman: <<create>> Peminjaman(id, peminjam, aset, mulai, selesai)
+Peminjaman --> Pemohon: p (status DIAJUKAN)
+Pemohon -> Jadwal: ajukan(p)
+
+alt tidak bentrok dan kuota mencukupi
+  Jadwal -> Jadwal: bentrok(p) [false]
+  Jadwal -> Jadwal: tambah(p)
+  Jadwal --> Pemohon: pengajuan diterima
+else bentrok pada aset dan waktu yang sama
+  Jadwal -> Jadwal: bentrok(p) [true]
+  Jadwal -> BentrokException: <<create>>
+  BentrokException --> Jadwal: exception domain
+  Jadwal --> Pemohon: lempar PeminjamanBentrokException
+end
+
+note over Jadwal, BentrokException
+  Diagram ini menggambarkan alur yang diminta untuk kontrak ajukan().
+  Pada kode saat ini bentrok() masih TODO minggu 7 dan ajukan() masih
+  TODO minggu 9; keduanya masih melempar UnsupportedOperationException.
+  Jadi cabang sukses/bentrok belum merupakan perilaku runtime yang tersedia.
+end note
+@enduml
