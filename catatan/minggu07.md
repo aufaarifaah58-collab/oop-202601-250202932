@@ -11,7 +11,7 @@ Tes yang disediakan tidak menetapkan perilaku pada batas waktu. Saya memilih atu
 
 ## Penggunaan AI
 - Alat yang dipakai: Copilot SDK di VS Code
-- Bagian yang dibantu AI: implementasi JadwalPeminjaman dan penyusunan tes batas waktu serta catatan minggu 7
+- Bagian yang dibantu AI: implementasi JadwalPeminjaman dan penyusunan tes batas waktu 
 - Prompt utama: Bantu mengerjakan kode 
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada
 - Satu hal yang saya pahami lebih baik sekarang: interval setengah terbuka membuat jadwal yang bersentuhan tepat pada batas waktu tidak dianggap tumpang tindih
