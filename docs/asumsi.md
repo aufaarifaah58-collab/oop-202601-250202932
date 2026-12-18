@@ -27,6 +27,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
+## A-08: pembatalan pengajuan
+- Pertanyaan: Bolehkah status DIAJUKAN langsung berubah menjadi DIBATALKAN?
+- Keputusan: Tidak. Pengajuan hanya dapat menjadi DISETUJUI atau DITOLAK.
+- Alasan: Pembatalan hanya diperbolehkan setelah pengajuan disetujui, sehingga alur dibuat eksplisit.
+- Dampak ke kode: `Peminjaman.ubahStatus(...)` pada `Peminjaman.java`.
+- Tes yang membuktikan: `peminjamanTidakBolehDibatalkanLangsungDariDiajukan()` di folder mahasiswa.
+
 ## A-10: rumus denda progresif
 - Pertanyaan: Bagaimana denda bertambah untuk aset yang terlambat dikembalikan?
 - Keputusan: Denda progresif = denda flat ditambah denda flat dikali hari terlambat dibagi 30. Untuk hari 0 hasilnya 0.
