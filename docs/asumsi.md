@@ -27,6 +27,20 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
+## A-11: pemetaan hierarki aset
+- Pertanyaan: Bagaimana hierarki aset dipetakan ke skema database?
+- Keputusan: Menggunakan satu tabel `aset` sesuai skema dasar, dengan kolom spesifik jenis seperti `kapasitas`, `spesifikasi`, `nomor_inventaris`, `laboratorium`, dan `tingkat_risiko`.
+- Alasan: Skema sudah menyediakan satu tabel dengan kolom untuk setiap jenis, sehingga perubahan tabel tidak diperlukan.
+- Dampak ke kode: `JdbcAsetDAO.simpan()`, `cariByKode()`, `semua()`, dan `buatAset()` pada `JdbcAsetDAO.java`.
+- Tes yang membuktikan: tes penyimpanan/pembacaan RUANG, LAPTOP, dan daftar aset pada `Minggu11DaoTest.java`.
+
+## A-12: penyimpanan peminjam
+- Pertanyaan: Apakah peminjam harus selalu disimpan terlebih dahulu sebelum peminjaman?
+- Keputusan: `JdbcPeminjamanDAO.simpan()` menyimpan atau memperbarui peminjam sebelum menyimpan peminjaman.
+- Alasan: Tes aplikasi membuat objek peminjam saat menyimpan peminjaman, sementara skema memerlukan relasi ke tabel `peminjam`.
+- Dampak ke kode: `JdbcPeminjamanDAO.simpan()` pada `JdbcPeminjamanDAO.java`.
+- Tes yang membuktikan: `peminjamanDisimpanDanDibacaKembali()` pada `Minggu11DaoTest.java`.
+
 ## A-08: pembatalan pengajuan
 - Pertanyaan: Bolehkah status DIAJUKAN langsung berubah menjadi DIBATALKAN?
 - Keputusan: Tidak. Pengajuan hanya dapat menjadi DISETUJUI atau DITOLAK.
