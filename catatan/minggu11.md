@@ -14,9 +14,9 @@ Pemetaan hierarki aset membutuhkan percabangan antara RUANG, LAPTOP, dan ALAT_LA
 Kendala tersebut diselesaikan dengan satu method pemetaan baris database yang memakai `AsetFactory` dan method setter yang disediakan model.
 
 ## Penggunaan AI
-- Alat yang dipakai: GitHub Copilot melalui VS Code
+- Alat yang dipakai: Copilot 
 - Bagian yang dibantu AI: implementasi kedua DAO, pemetaan baris database, dan catatan minggu
-- Prompt utama: "Kerjakan tugas Minggu 11 pada gambar; implementasikan DAO JDBC dengan aturan PreparedStatement, try-with-resources, dan DataAksesException"
+- Prompt utama: bantu saya dbcAsetDAO.java dan JdbcPeminjamanDAO.java.
 - Yang saya ubah atau tolak dari saran AI, dan alasannya:
   Saya menyesuaikan kode dengan kontrak dan skema yang benar-benar ada dalam proyek, serta memastikan peminjaman memuat aset lewat `AsetDAO`.
 - Satu hal yang saya pahami lebih baik sekarang:
